@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BGSI — Ultimate Database</title>
+<style>
+:root{--bg:#0b0d16;--panel:#141827;--panel2:#1b2133;--line:#293149;--text:#f4f5fb;--muted:#9aa4bd;--purple:#9b78ff;--cyan:#65d9e8;--pink:#ff79bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#28204a 0,transparent 35%),var(--bg);color:var(--text);font:15px Inter,system-ui,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}.app{display:grid;grid-template-columns:245px 1fr;min-height:100vh}
+aside{background:#101422;border-right:1px solid var(--line);padding:22px 15px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:20px;margin:0 8px 25px}.logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#111;font-size:22px}
+.small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.4px;margin:20px 10px 8px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:11px;background:transparent;text-align:left;color:#b7c0d5;margin:2px 0}.nav:hover,.nav.active{background:#25243d;color:white}.nav.active{box-shadow:inset 3px 0 var(--purple)}.nav span:first-child{width:21px;text-align:center}
+main{min-width:0;padding:28px clamp(16px,4vw,48px) 60px;max-width:1500px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.profile{background:var(--panel);border:1px solid var(--line);padding:9px 13px;border-radius:12px;color:#cbd3e5;font-size:13px}
+.hero{padding:30px;border-radius:22px;background:linear-gradient(115deg,#29204b,#172b40 75%,#17353e);border:1px solid #51427b;position:relative;overflow:hidden}.hero:after{content:"🫧";position:absolute;font-size:130px;right:7%;top:12px;opacity:.17;transform:rotate(-18deg)}h1{font-size:clamp(28px,4vw,42px);margin:8px 0}.hero p{color:#c7c8df;max-width:650px;line-height:1.6;margin-bottom:20px}.eyebrow{color:#c5b6ff;font-size:12px;font-weight:800;letter-spacing:1.5px}.search{display:flex;gap:10px;max-width:720px}.search input{flex:1;min-width:0;background:#0e1322;border:1px solid #444365;border-radius:12px;padding:14px 16px;color:white;outline:none}.search input:focus{border-color:var(--purple)}.search button,.primary{border:0;background:linear-gradient(135deg,var(--purple),#6d75e9);padding:0 18px;border-radius:12px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0 30px}.stat,.card,.detail,.empty{background:var(--panel);border:1px solid var(--line);border-radius:16px}.stat{padding:16px}.stat b{font-size:23px;display:block;margin:5px 0}.stat span{color:var(--muted);font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{font-size:21px;margin:0}.section-head p{color:var(--muted);font-size:13px;margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px}.card{padding:13px;transition:.18s;cursor:pointer;min-width:0}.card:hover{transform:translateY(-3px);border-color:#7665bd;background:#1a2032}.art{height:112px;border-radius:12px;background:radial-gradient(circle,#34345a,#1a2032 70%);display:grid;place-items:center;font-size:55px;margin-bottom:11px;position:relative}.tag{position:absolute;top:8px;left:8px;font-size:9px;text-transform:uppercase;font-weight:900;padding:4px 7px;border-radius:6px;background:#35304d;color:#d5c8ff}.card h3{font-size:14px;margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sub{font-size:11px;color:var(--muted)}.value{font-size:12px;color:#8fe4cf;margin-top:9px;font-weight:800}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);border-radius:10px;color:white;padding:10px 12px}.toolbar input{flex:1;min-width:180px}
+.detail{padding:20px;display:grid;grid-template-columns:180px 1fr;gap:22px;margin-top:18px}.detail-art{border-radius:15px;background:radial-gradient(circle,#3c345f,#1a2032);display:grid;place-items:center;font-size:85px;min-height:170px}.detail h2{margin:4px 0 8px}.detail p{color:var(--muted);line-height:1.6}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:15px}.fact{background:var(--panel2);border-radius:10px;padding:11px}.fact small{display:block;color:var(--muted);font-size:10px;text-transform:uppercase}.fact b{font-size:13px}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}.table{width:100%;border-collapse:collapse;min-width:560px;background:var(--panel)}.table th,.table td{text-align:left;padding:13px;border-bottom:1px solid var(--line);font-size:13px}.table th{color:var(--muted);font-size:11px;text-transform:uppercase}.table tr:last-child td{border:0}
+.notice{padding:13px 15px;border:1px solid #665638;background:#2b251a;color:#e9d7a8;border-radius:12px;font-size:12px;line-height:1.5;margin-top:20px}.empty{padding:28px;text-align:center;color:var(--muted)}
+footer{margin-top:38px;color:#68728a;font-size:11px;text-align:center}
+@media(max-width:760px){.app{grid-template-columns:1fr}aside{height:auto;position:relative;padding:13px;display:flex;overflow-x:auto;align-items:center;border-right:0;border-bottom:1px solid var(--line)}.logo{margin:0 14px 0 2px;white-space:nowrap}.small{display:none}.nav{width:auto;white-space:nowrap;margin:0 3px;padding:10px}.nav span:last-child{display:none}main{padding:20px 14px}.stats{grid-template-columns:repeat(2,1fr)}.detail{grid-template-columns:1fr}.detail-art{min-height:140px}.top{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="logo"><div class="logo-mark">🫧</div> BGSI <span style="color:var(--purple)">DB</span></div>
+ <div class="small">Explorar</div>
+ <button class="nav active" data-page="home"><span>⌂</span><span>Inicio</span></button>
+ <button class="nav" data-page="pets"><span>🐾</span><span>Pets</span></button>
+ <button class="nav" data-page="eggs"><span>🥚</span><span>Eggs</span></button>
+ <button class="nav" data-page="worlds"><span>🌎</span><span>Worlds</span></button>
+ <button class="nav" data-page="values"><span>💎</span><span>Value List</span></button>
+ <div class="small">Colección y mejoras</div>
+ <button class="nav" data-page="potions"><span>🧪</span><span>Potions</span></button>
+ <button class="nav" data-page="enchants"><span>✨</span><span>Enchantments</span></button>
+ <button class="nav" data-page="items"><span>🎒</span><span>Items</span></button>
+ <button class="nav" data-page="index"><span>📖</span><span>Index</span></button>
+ <div class="small">Más</div>
+ <button class="nav" data-page="events"><span>🎉</span><span>Events</span></button>
+ <button class="nav" data-page="codes"><span>🎟️</span><span>Codes</span></button>
+ <button class="nav" data-page="calculators"><span>🧮</span><span>Calculators</span></button>
+</aside>
+<main>
+ <div class="top"><div class="crumb">DATABASE / <span id="crumb">HOME</span></div><div class="profile">✦ Fan-made database</div></div>
+ <div id="content"></div>
+ <div class="notice">Fuentes para ampliar y verificar: <a style="color:#c5b6ff" href="https://bloxodes.com/wiki/bubble-gum-simulator-infinity" target="_blank">Bloxodes BGSI Wiki</a> · <a style="color:#c5b6ff" href="https://bubblegumsimulatorinfinity-wiki.wiki/guides/eggs-and-hatching/" target="_blank">Eggs & Hatching</a> · <a style="color:#c5b6ff" href="https://bubblegumsimulatorinfinity-wiki.wiki/guides/worlds-and-zones/" target="_blank">Worlds & Zones</a> · <a style="color:#c5b6ff" href="https://eggvalues.com/bubble-gum-simulator-infinity/pets/" target="_blank">Pets database</a>.</div><footer>BGSI Database · Proyecto fan-made no oficial · No afiliado a Rumble Studios ni Roblox.</footer>
+</main>
+</div>
+<script>
+const pets=[
+ {name:"Doggy",rarity:"Common",world:"Overworld",egg:"Common Egg",value:"Sin dato",emoji:"🐶",chance:"40%",bubbles:"+1",coins:"x1.1"},
+ {name:"Kitty",rarity:"Common",world:"Overworld",egg:"Common Egg",value:"Sin dato",emoji:"🐱",chance:"30%",bubbles:"+1",coins:"x1.1"},
+ {name:"Bunny",rarity:"Unique",world:"Overworld",egg:"Common Egg",value:"Sin dato",emoji:"🐰",chance:"25%",bubbles:"+2",coins:"x1.2"},
+ {name:"Bear",rarity:"Rare",world:"Overworld",egg:"Common Egg",value:"Sin dato",emoji:"🐻",chance:"5%",bubbles:"+2",coins:"x1.5"},
+ {name:"King Doggy",rarity:"Secret",world:"Overworld",egg:"Common Egg",value:"Sin dato",emoji:"👑🐶",chance:"1/100M",bubbles:"+2,750",coins:"x3,300"},
+ {name:"Timberdoodle",rarity:"Secret",world:"Overworld",egg:"Common Egg",value:"Sin dato",emoji:"🦉",chance:"1/10B",bubbles:"+44",coins:"x2"},
+ {name:"Mouse",rarity:"Common",world:"Overworld",egg:"Spotted Egg",value:"Sin dato",emoji:"🐭",chance:"40%",bubbles:"+2",coins:"x2"},
+ {name:"Wolf",rarity:"Common",world:"Overworld",egg:"Spotted Egg",value:"Sin dato",emoji:"🐺",chance:"25%",bubbles:"+2.1",coins:"x2"},
+ {name:"Fox",rarity:"Unique",world:"Overworld",egg:"Spotted Egg",value:"Sin dato",emoji:"🦊",chance:"20%",bubbles:"+3",coins:"x2.2"},
+ {name:"Polar Bear",rarity:"Rare",world:"Overworld",egg:"Spotted Egg",value:"Sin dato",emoji:"🐻‍❄️",chance:"10%",bubbles:"+4",coins:"x2.5"},
+ {name:"Demon Doggy",rarity:"Common",world:"The Void",egg:"Nightmare Egg",value:"Sin dato",emoji:"😈",chance:"60%",bubbles:"+35",coins:"x32"},
+ {name:"Skeletal Deer",rarity:"Unique",world:"The Void",egg:"Nightmare Egg",value:"Sin dato",emoji:"🦌",chance:"29.9%",bubbles:"+50",coins:"x52"},
+ {name:"Night Crawler",rarity:"Rare",world:"The Void",egg:"Nightmare Egg",value:"Sin dato",emoji:"🕷️",chance:"7%",bubbles:"+95",coins:"x105"},
+ {name:"Hell Bat",rarity:"Epic",world:"The Void",egg:"Nightmare Egg",value:"Sin dato",emoji:"🦇",chance:"2.2%",bubbles:"+185",coins:"x250"},
+ {name:"Green Hydra",rarity:"Legendary",world:"The Void",egg:"Nightmare Egg",value:"Sin dato",emoji:"🐲",chance:"1/25K",bubbles:"+600",coins:"x710"},
+ {name:"Demonic Hydra",rarity:"Legendary",world:"The Void",egg:"Nightmare Egg",value:"Sin dato",emoji:"🐉",chance:"1/100K",bubbles:"+925",coins:"x1,200"},
+ {name:"The Overlord",rarity:"Secret",world:"The Void",egg:"Nightmare Egg",value:"Sin dato",emoji:"👹",chance:"1/50M",bubbles:"+2,100",coins:"x2,900"},
+ {name:"Nightmare Monster",rarity:"Celestial",world:"The Void",egg:"Nightmare Egg",value:"Sin dato",emoji:"👾",chance:"1/50B",bubbles:"+26,000",coins:"x9,000"}
+];
+const eggs=[
+ {name:"Common Egg",world:"Overworld · W1 Surface",price:"10 Coins",emoji:"🥚",pets:"Doggy, Kitty, Bunny, Bear + Secrets"},
+ {name:"Spotted Egg",world:"Overworld · W1 Surface",price:"110 Coins",emoji:"🐣",pets:"Mouse, Wolf, Fox, Polar Bear"},
+ {name:"Iceshard Egg",world:"Overworld · W1 Surface",price:"450 Coins",emoji:"❄️",pets:"Ice Kitty, Deer, Ice Wolf, Piggy, Ice Deer, Ice Dragon"},
+ {name:"Spikey Egg",world:"Overworld · Floating Island",price:"5,000 Coins",emoji:"🌵",pets:"Golem, Dinosaur, Ruby Golem, Dragon, Dark Dragon, Emerald Golem"},
+ {name:"Magma Egg",world:"Overworld · Outer Space",price:"15,000 Coins",emoji:"🌋",pets:"Magma Doggy, Magma Deer, Magma Fox, Magma Bear, Demon, Inferno Dragon"},
+ {name:"Nightmare Egg",world:"Overworld · The Void",price:"900,000 Coins",emoji:"🌑",pets:"Demon Doggy, Skeletal Deer, Night Crawler, Hell Bat, Hydras, The Overlord, Nightmare Monster"},
+ {name:"Infinity Egg",world:"Hatching Zone",price:"Ver panel del juego",emoji:"♾️",pets:"Pool con rarezas Common a Secret"}
+];
+const worlds=[
+ {name:"The Overworld",desc:"Mundo inicial. Incluye W1 Surface, Floating Island, Outer Space, Twilight, The Void y Zen.",emoji:"🌍"},
+ {name:"Minigame Paradise",desc:"Segundo mundo permanente. Desbloqueo documentado: Zen y 1.000.000.000 Coins.",emoji:"🎲"},
+ {name:"Seven Seas",desc:"Tercer mundo permanente. Desbloqueo documentado: Zen y 2.500.000.000 Coins.",emoji:"🌊"}
+];
+const sections={
+ potions:{title:"Potions",desc:"Familias de pociones y mejoras temporales. Los niveles y duraciones deben verificarse en el juego.",items:[["Lucky Potions","🍀","Aumentan la suerte"],["Speed Potions","⚡","Aumentan la velocidad de hatch"],["Coins Potions","🪙","Aumentan monedas"],["Mythic Potions","🌟","Aumentan posibilidad Mythic"],["Infinity Elixir","♾️","Elixir de alto nivel"]] },
+ enchants:{title:"Enchantments",desc:"Efectos que se aplican a mascotas desde el Pet Enchanter y otros sistemas.",items:[["Normal Enchants","✨","Grupo de encantamientos normales"],["Special Enchants","💠","Grupo especial"],["Secret Enchants","🌌","Efectos de grupo Secret"],["Super Legendary","👑","Grupo de alto nivel"],["Super Legendary+","🔥","Grupo de alto nivel"]] },
+ items:{title:"Items & Equipment",desc:"Equipo, recursos y monedas del juego.",items:[["Gum","🫧","Capacidad de burbujas"],["Flavors","🍬","Burbujas por soplido"],["Coins","🪙","Moneda del Overworld"],["Gems","💎","Recurso de mejoras"],["Tickets","🎟️","Moneda de Minigame Paradise"],["Pearls","🐚","Moneda de Seven Seas"]] },
+ index:{title:"Index",desc:"Registro de descubrimientos y colecciones.",items:[["Overworld Index","🌍","Colección del Overworld"],["Minigame Paradise Index","🎲","Colección de Minigame Paradise"],["Seven Seas Index","🌊","Colección de Seven Seas"],["Pet Index","🐾","Registro de mascotas"]] },
+ events:{title:"Events",desc:"Eventos y mundos temporales. El contenido activo cambia con las actualizaciones.",items:[["Event Worlds","🎪","Mundos temporales"],["Event Eggs","🥚","Huevos de evento"],["Event Shops","🛍️","Tiendas y recompensas temporales"]] },
+ codes:{title:"Codes",desc:"Códigos promocionales. Consultá una lista actualizada antes de canjear; los códigos vencen.",items:[["Halloween2026","🎃","Código listado como activo por una fuente comunitaria al 24/12/2026"],["600M","🎉","Código listado como activo por una fuente comunitaria"],["summer","☀️","Código listado como activo por una fuente comunitaria"]] },
+ calculators:{title:"Calculators",desc:"Calculadoras preparadas para añadir datos y fórmulas verificadas.",items:[["Hatch Chance","🥚","Estimación de probabilidad de hatch"],["Luck Calculator","🍀","Cálculo de suerte"],["Trade Calculator","⚖️","Comparación de valores de trade"],["Bubble / Coins","🫧","Comparación de boosts"]] }
+};
+let page="home";
+function card(item,type){return `<article class="card" onclick="showDetail('${type}','${item.name.replace(/'/g,"")}')"><div class="art"><span class="tag">${item.rarity||type}</span>${item.emoji||"✨"}</div><h3>${item.name}</h3><div class="sub">${item.world||item.egg||item.desc||""}</div><div class="value">${item.value&&item.value!=="—"?"Value: "+item.value:"Datos por completar"}</div></article>`}
+function setPage(p){page=p;document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.page===p));document.getElementById("crumb").textContent=p.toUpperCase();render()}
+function render(){
+ const c=document.getElementById("content");
+ if(page==="home"){c.innerHTML=`<section class="hero"><div class="eyebrow">FAN-MADE GAME DATABASE</div><h1>Bubble Gum Simulator<br><span style="color:#b9a5ff">INFINITY</span></h1><p>Tu centro de consulta para mascotas, huevos, mundos, valores, mejoras y coleccionables. Buscá cualquier cosa para explorar la base de datos.</p><div class="search"><input id="globalSearch" placeholder="Buscar pets, eggs, worlds, items..." onkeydown="if(event.key==='Enter')globalFind()"><button onclick="globalFind()">Buscar</button></div></section>
+ <div class="stats"><div class="stat"><span>SECCIONES</span><b>12</b><span>Explorá la base</span></div><div class="stat"><span>PETS DE MUESTRA</span><b>${pets.length}</b><span>Catálogo inicial</span></div><div class="stat"><span>EGGS DE MUESTRA</span><b>${eggs.length}</b><span>Catálogo inicial</span></div><div class="stat"><span>VALORES</span><b>—</b><span>Sin valores inventados</span></div></div>
+ <div class="section-head"><div><h2>Pets destacados</h2><p>Entrá a una ficha para ver sus datos.</p></div><button class="profile" onclick="setPage('pets')">Ver todos →</button></div><div class="grid">${pets.slice(0,6).map(x=>card(x,"pets")).join("")}</div>
+ <div class="section-head"><div><h2>Explorar huevos</h2><p>Revisá los huevos disponibles en el catálogo.</p></div><button class="profile" onclick="setPage('eggs')">Ver todos →</button></div><div class="grid">${eggs.slice(0,4).map(x=>card(x,"eggs")).join("")}</div>
+ <div class="notice">Datos consultados en fuentes comunitarias de BGSI. Los valores de trade no están incluidos porque no hay una cotización verificada. Las imágenes son iconos temporales, no renders oficiales. Para ampliar el catálogo completo se deben incorporar los listados de todas las mascotas, huevos, eventos y objetos.</div>`;
+ }else if(page==="pets"){c.innerHTML=listPage("Pets","Buscá por nombre, rareza, mundo o huevo.",pets,"pets")}
+ else if(page==="eggs"){c.innerHTML=listPage("Eggs","Catálogo de huevos y sus mascotas.",eggs,"eggs")}
+ else if(page==="worlds"){c.innerHTML=`<div class="section-head"><div><h2>Worlds</h2><p>Mundos y zonas del juego.</p></div></div><div class="grid">${worlds.map(x=>card(x,"worlds")).join("")}</div>`}
+ else if(page==="values"){c.innerHTML=`<div class="section-head"><div><h2>Value List</h2><p>Valores de trading. No se cargan números sin una fuente verificada.</p></div></div><div class="toolbar"><input id="filter" placeholder="Buscar mascota..." oninput="filterTable()"><select id="rarityFilter" onchange="filterTable()"><option value="">Todas las rarezas</option>${[...new Set(pets.map(x=>x.rarity))].map(r=>`<option>${r}</option>`).join("")}</select></div><div class="table-wrap"><table class="table"><thead><tr><th>Pet</th><th>Rareza</th><th>Egg</th><th>Value</th><th>Demand</th></tr></thead><tbody id="valueRows">${valueRows(pets)}</tbody></table></div><div class="notice">Los valores de intercambio pueden cambiar con el mercado. Esta tabla queda preparada para cargar valores reales y fecha de actualización.</div>`}
+ else if(sections[page]){let s=sections[page];c.innerHTML=`<div class="section-head"><div><h2>${s.title}</h2><p>${s.desc}</p></div></div><div class="grid">${s.items.map(x=>`<article class="card"><div class="art">${x[1]}</div><h3>${x[0]}</h3><div class="sub">${x[2]}</div></article>`).join("")}</div>`}
+}
+function listPage(title,desc,data,type){return `<div class="section-head"><div><h2>${title}</h2><p>${desc}</p></div></div><div class="toolbar"><input id="filter" placeholder="Buscar..." oninput="filterCards()"><select id="rarityFilter" onchange="filterCards()"><option value="">Todas las rarezas</option>${type==="pets"?[...new Set(pets.map(x=>x.rarity))].map(r=>`<option>${r}</option>`).join(""):""}</select></div><div class="grid" id="catalog">${data.map(x=>card(x,type)).join("")}</div>`}
+function filterCards(){let q=(document.getElementById("filter")?.value||"").toLowerCase(),r=document.getElementById("rarityFilter")?.value||"";let data=page==="pets"?pets:eggs;document.getElementById("catalog").innerHTML=data.filter(x=>(JSON.stringify(x).toLowerCase().includes(q))&&(!r||x.rarity===r)).map(x=>card(x,page)).join("")||'<div class="empty">No se encontraron resultados.</div>'}
+function valueRows(data){return data.map(x=>`<tr><td>${x.emoji} ${x.name}</td><td>${x.rarity}</td><td>${x.egg}</td><td>${x.value}</td><td>Sin datos</td></tr>`).join("")}
+function filterTable(){let q=document.getElementById("filter").value.toLowerCase(),r=document.getElementById("rarityFilter").value;document.getElementById("valueRows").innerHTML=valueRows(pets.filter(x=>x.name.toLowerCase().includes(q)&&(!r||x.rarity===r)))}
+function showDetail(type,name){let data=type==="pets"?pets:type==="eggs"?eggs:worlds;let x=data.find(z=>z.name===name);if(!x)return;let c=document.getElementById("content");c.innerHTML=`<button class="profile" onclick="setPage('${type}')">← Volver a ${type}</button><div class="detail"><div class="detail-art">${x.emoji||"✨"}</div><div><div class="eyebrow">${x.rarity||type}</div><h2>${x.name}</h2><p>${type==="pets"?"Ficha de mascota. Los datos que no están verificados se muestran como pendientes.":x.desc||"Ficha del catálogo."}</p><div class="facts">${Object.entries(x).filter(([k])=>k!=="emoji").map(([k,v])=>`<div class="fact"><small>${k}</small><b>${v||"—"}</b></div>`).join("")}</div></div></div><div class="notice">Imagen oficial, estadísticas detalladas, probabilidad exacta y valor: pendientes de incorporar desde fuentes verificadas.</div>`}
+function globalFind(){let q=document.getElementById("globalSearch").value.toLowerCase();let found=pets.find(x=>x.name.toLowerCase().includes(q))||eggs.find(x=>x.name.toLowerCase().includes(q))||worlds.find(x=>x.name.toLowerCase().includes(q));if(found){let t=pets.includes(found)?"pets":eggs.includes(found)?"eggs":"worlds";setPage(t);showDetail(t,found.name)}else{setPage("pets");document.getElementById("filter").value=q;filterCards()}}
+document.querySelectorAll(".nav").forEach(b=>b.addEventListener("click",()=>setPage(b.dataset.page)));render();
+</script>
+</body></html>
